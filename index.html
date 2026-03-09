@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="XHOL Mobile - Kartenspiel mit optimierter Performance">
+    <meta name="theme-color" content="#0a0c0f">
+    <title>XHOL Mobile · Kartenspiel</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body role="application" aria-label="XHOL Kartenspiel Anwendung">
+    <div id="app" role="main" class="app-container">
+        <header class="game-header" role="banner">
+            <h1>🃏 XHOL Mobile</h1>
+            <div class="header-info">
+                <span id="round-info" role="status" aria-live="polite"></span>
+                <button id="rules-btn" class="icon-btn" aria-label="Spielregeln anzeigen">ℹ️</button>
+            </div>
+        </header>
+
+        <main class="game-board" role="region" aria-label="Spielbereich">
+            <div class="pile-area">
+                <div class="pile-container">
+                    <div id="deck" class="deck" role="button" tabindex="0" aria-label="Kartenstapel"></div>
+                    <span class="pile-label">Stapel</span>
+                </div>
+                <div class="pile-container">
+                    <div id="discard" class="discard" role="button" tabindex="0" aria-label="Ablagestapel"></div>
+                    <span class="pile-label">Ablage</span>
+                </div>
+            </div>
+
+            <div class="sets-area" role="region" aria-label="Abgelegte Sets">
+                <h2 class="sets-title">Deine Sets</h2>
+                <div id="sets-container" class="sets-grid" role="group"></div>
+            </div>
+
+            <div class="hand-area" role="region" aria-label="Deine Hand">
+                <h2 class="hand-title">Deine Hand</h2>
+                <div id="hand" class="hand-scroll" role="group"></div>
+            </div>
+
+            <div id="message" class="message-box" role="alert" aria-live="assertive"></div>
+        </main>
+
+        <footer class="game-footer" role="contentinfo">
+            <button id="undo-btn" class="btn btn-secondary" aria-label="Rückgängig">↶ Rückgängig</button>
+            <button id="reset-btn" class="btn btn-danger" aria-label="Neustart">🔄 Neustart</button>
+            <button id="xhol-btn" class="btn btn-primary" aria-label="XHOL rufen">🎯 XHOL!</button>
+        </footer>
+    </div>
+
+    <dialog id="rules-modal" class="modal" aria-labelledby="rules-title">
+        <div class="modal-content">
+            <h2 id="rules-title">Spielregeln</h2>
+            <div id="rules-text" class="rules-text"></div>
+            <button id="close-rules" class="btn btn-primary">Verstanden</button>
+        </div>
+    </dialog>
+
+    <div id="toast-container" role="status" aria-live="polite" class="toast-container"></div>
+
+    <script src="scripts/i18n.js"></script>
+    <script src="scripts/utils.js"></script>
+    <script src="scripts/drag-drop.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
